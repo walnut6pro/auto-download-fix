@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "内网下载修复助手",
+  "version": "2.0",
+  "description": "精确修复内网设计质量管理平台的文件下载链接",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "下载修复设置"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
